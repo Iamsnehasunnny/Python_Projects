@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Note</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+
+            background: linear-gradient(135deg,
+                    #050816,
+                    #0b1b34,
+                    #000000);
+
+            min-height: 100vh;
+        }
+
+        .background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .background span {
+            position: absolute;
+            display: block;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 15s linear infinite;
+            bottom: -150px;
+        }
+
+        /* Different positions */
+        .background span:nth-child(1) {
+            left: 10%;
+            width: 40px;
+            height: 40px;
+            animation-duration: 18s;
+        }
+
+        .background span:nth-child(2) {
+            left: 25%;
+            animation-duration: 12s;
+        }
+
+        .background span:nth-child(3) {
+            left: 45%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 20s;
+        }
+
+        .background span:nth-child(4) {
+            left: 65%;
+            animation-duration: 14s;
+        }
+
+        .background span:nth-child(5) {
+            left: 80%;
+            width: 35px;
+            height: 35px;
+            animation-duration: 17s;
+        }
+
+        .background span:nth-child(6) {
+            left: 90%;
+            animation-duration: 10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 60px auto;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(12px);
+
+            padding: 30px;
+
+            border-radius: 16px;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+
+            height: 180px;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            background: rgba(20, 30, 50, 0.85);
+
+            color: white;
+
+            font-size: 16px;
+
+
+            resize: none;
+
+            outline: none;
+
+            box-sizing: border-box;
+
+            transition: 0.3s;
+
+            line-height: 1.6;
+
+            box-shadow:
+                inset 0 0 10px rgba(255, 255, 255, 0.03),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        textarea:focus {
+            border: 1px solid #4da6ff;
+
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.35);
+
+            background: rgba(25, 35, 60, 0.95);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #0a011f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8903e2;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #fcfafa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="container">
+
+        <h2>Create Note ✍️</h2>
+
+        <form action="/add" method="POST">
+            <textarea name="note" placeholder="Write your note..." required></textarea>
+
+            <button type="submit">Save Note</button>
+        </form>
+
+        <a class="back" href="/">← Back to Notes</a>
+
+    </div>
+
+</body>
+
+</html>
